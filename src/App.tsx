@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import StateProperties from '@/pages/StateProperties';
 import { useEffect } from 'react';
 import { AuthProvider } from '@/context/AuthContext';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -47,6 +48,7 @@ function Layout() {
             <Route path="/buy" element={<Buy />} />
             <Route path="/rent" element={<Rent />} />
             <Route path="/properties" element={<Buy />} />
+            <Route path="/properties/:stateSlug" element={<StateProperties />} />
             <Route path="/property/:id" element={<PropertyDetails />} />
             <Route path="/sell" element={<Sell />} />
             <Route path="/login" element={<Login />} />
