@@ -39,26 +39,18 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: 'Home', to: '/' },
-    { label: 'Properties', to: '/properties' },
-    { label: 'About', to: '/about' },
-    { label: 'Contact', to: '/contact' },
-  ];
+  const handleStateChange = (slug: string) => {
+    if (slug) navigate(`/properties/${slug}`);
+  };
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `text-sm font-medium transition-colors duration-200 ${
-      isActive
-        ? 'text-gold-400'
-        : 'text-forest-100 hover:text-gold-300'
+    `text-sm font-medium transition-colors ${
+      isActive ? 'text-gold-400' : 'text-forest-100 hover:text-gold-300'
     }`;
 
   return (
@@ -69,58 +61,57 @@ export default function Navbar() {
           : 'border-transparent bg-forest-950/80 backdrop-blur-sm'
       }`}
     >
-      <div className="container-pro flex h-16 items-center justify-between gap-4">
+      <div className="container-pro flex min-h-16 flex-wrap items-center justify-between gap-3 py-3">
         <Link to="/" className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
             <Building2 size={20} strokeWidth={2.2} />
           </span>
-
           <span className="text-xl font-semibold tracking-tight text-white">
             KState<span className="text-gold-400">Pro</span>
           </span>
         </Link>
 
-        <nav className="flex items-center gap-3">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className={linkClass}
-            >
-              {link.label}
-            </NavLink>
-          ))}
+        <nav className="hidden items-center gap-6 md:flex">
+          <NavLink to="/" className={linkClass}>Home</NavLink>
+          <NavLink to="/properties" className={linkClass}>Properties</NavLink>
+          <NavLink to="/about" className={linkClass}>About</NavLink>
+          <NavLink to="/contact" className={linkClass}>Contact</NavLink>
 
           <select
-            defaultValue=""
             aria-label="Select State"
-            onChange={(e) => {
-              if (e.target.value) {
-                navigate(`/properties/${e.target.value}`);
-                e.target.value = '';
-              }
-            }}
-            className="max-w-40 rounded-lg border border-forest-700 bg-forest-900 px-3 py-2 text-sm text-white outline-none"
+            defaultValue=""
+            onChange={(e) => handleStateChange(e.target.value)}
+            className="max-w-40 rounded-lg border border-forest-700 bg-forest-900 px-3 py-2 text-sm text-white"
           >
-            <option value="" disabled>
-              Select State
-            </option>
-
+            <option value="" disabled>Select State</option>
             {STATES.map((state) => (
-              <option key={state.slug} value={state.slug}>
-                {state.name}
-              </option>
+              <option key={state.slug} value={state.slug}>{state.name}</option>
             ))}
           </select>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <Link
-            to="/login"
-            className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+        <Link
+          to="/login"
+          className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+        >
+          Login
+        </Link>
+
+        <div className="w-full md:hidden">
+          <label className="mb-1 block text-xs text-forest-300">
+            Find Properties by State
+          </label>
+          <select
+            aria-label="Select State"
+            defaultValue=""
+            onChange={(e) => handleStateChange(e.target.value)}
+            className="w-full rounded-lg border border-forest-700 bg-forest-900 px-3 py-2.5 text-sm text-white"
           >
-            Login
-          </Link>
+            <option value="" disabled>Select Your State</option>
+            {STATES.map((state) => (
+              <option key={state.slug} value={state.slug}>{state.name}</option>
+            ))}
+          </select>
         </div>
       </div>
     </header>
