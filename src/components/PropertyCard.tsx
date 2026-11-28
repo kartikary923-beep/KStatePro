@@ -50,7 +50,8 @@ export default function PropertyCard({ property }: { property: Property }) {
         <span className="absolute left-3 top-3 rounded-full bg-forest-950/80 px-3 py-1 text-xs font-semibold text-gold-300 backdrop-blur-sm">
           For {property.purpose === 'buy' ? 'Sale' : 'Rent'}
         </span>
-        {property.featured && (
+        {property.featured &&
+  (!property.featuredUntil || new Date(property.featuredUntil) > new Date()) && (
           <span className="absolute right-3 top-3 rounded-full bg-gold-500 px-3 py-1 text-xs font-semibold text-forest-950">
             Featured
           </span>

@@ -27,6 +27,7 @@ export interface Property {
   imageUrl: string;
   imageUrls?: string[];
   featured: boolean;
+    featuredUntil?: string;
   listedAt: string;
   ownerName: string;
   ownerPhone: string;

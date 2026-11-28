@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KStatePro</string>
+    <string name="title_activity_main">KStatePro</string>
+    <string name="package_name">com.kstatepro.app</string>
+    <string name="custom_url_scheme">com.kstatepro.app</string>
+</resources>
